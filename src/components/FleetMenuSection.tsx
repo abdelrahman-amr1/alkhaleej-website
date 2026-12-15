@@ -1,15 +1,16 @@
 import { ArrowUpDown, Eye, MessageCircle, Search, ShieldCheck, Users } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { Lang, UI_COPY } from '../data/content';
-import { CarCategory, FLEET_CARS, FleetCar } from '../data/fleet';
+import { CarCategory, FleetCar } from '../data/fleet';
 import { buildCarWhatsappUrl, formatPrice } from '../utils/whatsapp';
 import { CarDetailModal } from './CarDetailModal';
 
 interface FleetMenuSectionProps {
   lang: Lang;
+  cars: FleetCar[];
 }
 
-export function FleetMenuSection({ lang }: FleetMenuSectionProps) {
+export function FleetMenuSection({ lang, cars }: FleetMenuSectionProps) {
   const t = UI_COPY[lang];
   const [activeTab, setActiveTab] = useState<CarCategory>('all');
   const [search, setSearch] = useState('');
@@ -19,7 +20,7 @@ export function FleetMenuSection({ lang }: FleetMenuSectionProps) {
 
   const filteredCars = useMemo(() => {
     const q = search.trim().toLowerCase();
-    const list = FLEET_CARS.filter((car) => {
+    const list = cars.filter((car) => {
       const matchesTab =
         activeTab === 'all' ||
         (activeTab === 'egp' && car.tier === 'egp') ||
@@ -40,7 +41,7 @@ export function FleetMenuSection({ lang }: FleetMenuSectionProps) {
     return [...list].sort((a, b) =>
       sortAsc ? a.sortOrderScore - b.sortOrderScore : b.sortOrderScore - a.sortOrderScore
     );
-  }, [activeTab, search, sortAsc]);
+  }, [cars, activeTab, search, sortAsc]);
 
   return (
     <section id="menu" className="relative border-t border-white/5 bg-obsidian-950 py-20 sm:py-24">
@@ -98,7 +99,7 @@ export function FleetMenuSection({ lang }: FleetMenuSectionProps) {
                     : 'border border-white/10 bg-obsidian-900 text-zinc-300 hover:border-gold-400/40 hover:text-white'
                 }`}
               >
-                {tab.label}
+                {tab.id === 'all' ? `${lang === 'ar' ? 'الكل' : 'All'} (${cars.length})` : tab.label}
               </button>
             );
           })}

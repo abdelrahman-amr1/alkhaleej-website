@@ -1,0 +1,685 @@
+[
+  {
+    "id": "arrizo-5-2023",
+    "nameAr": "شيري أريزو 5",
+    "nameEn": "Chery Arrizo 5",
+    "brand": "Chery",
+    "year": 2023,
+    "category": "sedan",
+    "tier": "egp",
+    "priceValue": 1800,
+    "currency": "EGP",
+    "sortOrderScore": 1800,
+    "seats": 5,
+    "badgeAr": "أفضل قيمة اقتصادية",
+    "badgeEn": "Best Value",
+    "specsAr": [
+      "أوتوماتيك",
+      "5 ركاب",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Automatic",
+      "5 Seats",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "رمادي ميتاليك",
+        "labelEn": "Metallic Grey",
+        "image": "/images/cars/arrizo-5-2023.jpg"
+      },
+      {
+        "labelAr": "زاوية خلفية",
+        "labelEn": "Rear View",
+        "image": "/images/cars/arrizo-5-2023-2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "elantra-cn7-2022",
+    "nameAr": "هيونداي إلنترا CN7",
+    "nameEn": "Hyundai Elantra CN7",
+    "brand": "Hyundai",
+    "year": 2022,
+    "category": "sedan",
+    "tier": "egp",
+    "priceValue": 2500,
+    "currency": "EGP",
+    "sortOrderScore": 2500,
+    "seats": 5,
+    "badgeAr": "سيدان عصرية",
+    "badgeEn": "Modern Sedan",
+    "specsAr": [
+      "أوتوماتيك",
+      "5 ركاب",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Automatic",
+      "5 Seats",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أزرق رويال",
+        "labelEn": "Royal Blue",
+        "image": "/images/cars/elantra-cn7-2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "tucson-2022",
+    "nameAr": "هيونداي توسان",
+    "nameEn": "Hyundai Tucson",
+    "brand": "Hyundai",
+    "year": 2022,
+    "category": "suv",
+    "tier": "egp",
+    "priceValue": 3000,
+    "currency": "EGP",
+    "sortOrderScore": 3000,
+    "seats": 5,
+    "specsAr": [
+      "SUV مريحة",
+      "5 ركاب",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Comfort SUV",
+      "5 Seats",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود ليلي",
+        "labelEn": "Night Black",
+        "image": "/images/cars/tucson-2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "tiggo-8-2025",
+    "nameAr": "شيري تيجو 8",
+    "nameEn": "Chery Tiggo 8",
+    "brand": "Chery",
+    "year": 2025,
+    "category": "suv",
+    "tier": "egp",
+    "priceValue": 3000,
+    "currency": "EGP",
+    "sortOrderScore": 3050,
+    "seats": 7,
+    "badgeAr": "7 راكب",
+    "badgeEn": "7 Seater",
+    "specsAr": [
+      "SUV عائلية 7 ركاب",
+      "موديل 2025",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "7-Seat Family SUV",
+      "2025 Model",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "رمادي داكن",
+        "labelEn": "Dark Grey",
+        "image": "/images/cars/tiggo-8-2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "jetour-x70-plus-2027",
+    "nameAr": "جيتور X70 بلس",
+    "nameEn": "Jetour X70 Plus",
+    "brand": "Jetour",
+    "year": 2027,
+    "category": "suv",
+    "tier": "egp",
+    "priceValue": 3500,
+    "currency": "EGP",
+    "sortOrderScore": 3500,
+    "seats": 7,
+    "badgeAr": "موديل 2027 • 7 راكب",
+    "badgeEn": "2027 • 7 Seater",
+    "specsAr": [
+      "جديد كلياً 2027",
+      "7 ركاب",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Brand New 2027",
+      "7 Seats",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود × أحمر داخلي",
+        "labelEn": "Black / Red Interior",
+        "image": "/images/cars/jetour-x70-plus-2027.jpg"
+      }
+    ]
+  },
+  {
+    "id": "tiggo-8-pro-2025",
+    "nameAr": "شيري تيجو 8 برو",
+    "nameEn": "Chery Tiggo 8 Pro",
+    "brand": "Chery",
+    "year": 2025,
+    "category": "suv",
+    "tier": "egp",
+    "priceValue": 3500,
+    "currency": "EGP",
+    "sortOrderScore": 3550,
+    "seats": 7,
+    "badgeAr": "7 راكب برو",
+    "badgeEn": "7 Seater Pro",
+    "specsAr": [
+      "فئة برو فاخرة",
+      "7 ركاب",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Pro Luxury Trim",
+      "7 Seats",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "فضي ميتاليك",
+        "labelEn": "Silver Metallic",
+        "image": "/images/cars/tiggo-8-pro-2025.jpg"
+      }
+    ]
+  },
+  {
+    "id": "jetour-x90-plus-2026",
+    "nameAr": "جيتور X90 بلس",
+    "nameEn": "Jetour X90 Plus",
+    "brand": "Jetour",
+    "year": 2026,
+    "category": "suv",
+    "tier": "egp",
+    "priceValue": 3700,
+    "currency": "EGP",
+    "sortOrderScore": 3700,
+    "seats": 7,
+    "badgeAr": "الأكثر طلباً للعائلات",
+    "badgeEn": "Family Favorite",
+    "specsAr": [
+      "بانوراما • 7 ركاب",
+      "موديل 2026",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Panoramic • 7 Seats",
+      "2026 Model",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أخضر زمردي داكن",
+        "labelEn": "Emerald Dark",
+        "image": "/images/cars/jetour-x90-plus-2026.jpg"
+      }
+    ]
+  },
+  {
+    "id": "mg-g50-2026",
+    "nameAr": "إم جي G50",
+    "nameEn": "MG G50",
+    "brand": "MG",
+    "year": 2026,
+    "category": "van",
+    "tier": "egp",
+    "priceValue": 4000,
+    "currency": "EGP",
+    "sortOrderScore": 4000,
+    "seats": 7,
+    "badgeAr": "MPV عائلية 2026",
+    "badgeEn": "2026 Family MPV",
+    "specsAr": [
+      "فان عائلية فخمة",
+      "7 ركاب",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Luxury Family MPV",
+      "7 Seats",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "فضي",
+        "labelEn": "Silver",
+        "image": "/images/cars/mg-g50-2026.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sportage-2026",
+    "nameAr": "كيا سبورتاج",
+    "nameEn": "Kia Sportage",
+    "brand": "Kia",
+    "year": 2026,
+    "category": "suv",
+    "tier": "egp",
+    "priceValue": 4000,
+    "currency": "EGP",
+    "sortOrderScore": 4050,
+    "seats": 5,
+    "badgeAr": "موديل 2026",
+    "badgeEn": "2026 Model",
+    "specsAr": [
+      "تصميم حديث 2026",
+      "5 ركاب",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "2026 Next-Gen",
+      "5 Seats",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أخضر زيتوني",
+        "labelEn": "Jungle Green",
+        "image": "/images/cars/sportage-2026.jpg"
+      }
+    ]
+  },
+  {
+    "id": "e200-2020",
+    "nameAr": "مرسيدس E200",
+    "nameEn": "Mercedes-Benz E200",
+    "brand": "Mercedes-Benz",
+    "year": 2020,
+    "category": "sedan",
+    "tier": "egp",
+    "priceValue": 5000,
+    "currency": "EGP",
+    "sortOrderScore": 5000,
+    "seats": 4,
+    "badgeAr": "بيزنس كلاس",
+    "badgeEn": "Business Class",
+    "specsAr": [
+      "مرسيدس فئة رجال الأعمال",
+      "4 ركاب",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Executive Sedan",
+      "4 Passengers",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود ملوكي",
+        "labelEn": "Obsidian Black",
+        "image": "/images/cars/e200-2020.jpg"
+      }
+    ]
+  },
+  {
+    "id": "carnival-2022",
+    "nameAr": "كيا كرنفال",
+    "nameEn": "Kia Carnival",
+    "brand": "Kia",
+    "year": 2022,
+    "category": "van",
+    "tier": "egp",
+    "priceValue": 5000,
+    "currency": "EGP",
+    "sortOrderScore": 5050,
+    "seats": 8,
+    "badgeAr": "فان عائلي واسع",
+    "badgeEn": "Grand Family Van",
+    "specsAr": [
+      "8 ركاب بمساحة فائقة",
+      "أبواب كهرباء",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "8 Seats Spacious",
+      "Power Sliding Doors",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود لامع",
+        "labelEn": "Aurora Black",
+        "image": "/images/cars/carnival-2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "e200-2022",
+    "nameAr": "مرسيدس E200",
+    "nameEn": "Mercedes-Benz E200",
+    "brand": "Mercedes-Benz",
+    "year": 2022,
+    "category": "sedan",
+    "tier": "vip",
+    "priceValue": 175,
+    "currency": "USD",
+    "sortOrderScore": 8750,
+    "seats": 4,
+    "badgeAr": "VIP بيزنس",
+    "badgeEn": "VIP Business",
+    "specsAr": [
+      "فئة رجال الأعمال VIP",
+      "موديل 2022",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "VIP Executive Sedan",
+      "2022 Model",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود ملوكي",
+        "labelEn": "Obsidian Black",
+        "image": "/images/cars/e200-2022.jpg"
+      }
+    ]
+  },
+  {
+    "id": "e200-2025",
+    "nameAr": "مرسيدس E200",
+    "nameEn": "Mercedes-Benz E200",
+    "brand": "Mercedes-Benz",
+    "year": 2025,
+    "category": "sedan",
+    "tier": "vip",
+    "priceValue": 200,
+    "currency": "USD",
+    "sortOrderScore": 10000,
+    "seats": 4,
+    "badgeAr": "الشكل الجديد 2025 • لونين",
+    "badgeEn": "2025 New Shape • 2 Colors",
+    "specsAr": [
+      "أحدث شكل 2025",
+      "متاح لونين",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "2025 New Generation",
+      "2 Colors Available",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "رمادي سيلفر",
+        "labelEn": "Selenite Grey",
+        "image": "/images/cars/e200-2025-1.jpg"
+      },
+      {
+        "labelAr": "أسود AMG",
+        "labelEn": "Obsidian Black",
+        "image": "/images/cars/e200-2025-2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "s450-2021",
+    "nameAr": "مرسيدس S450",
+    "nameEn": "Mercedes-Benz S450",
+    "brand": "Mercedes-Benz",
+    "year": 2021,
+    "category": "sedan",
+    "tier": "vip",
+    "priceValue": 200,
+    "currency": "USD",
+    "sortOrderScore": 10050,
+    "seats": 4,
+    "badgeAr": "فئة الرؤساء وكبار الشخصيات",
+    "badgeEn": "Flagship S-Class",
+    "specsAr": [
+      "قمة الفخامة S-Class",
+      "مقاعد VIP",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Flagship S-Class",
+      "Executive Lounge",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود فخم",
+        "labelEn": "Obsidian Black",
+        "image": "/images/cars/s450-2021.jpg"
+      }
+    ]
+  },
+  {
+    "id": "viano-2022",
+    "nameAr": "مرسيدس فيانو VIP",
+    "nameEn": "Mercedes-Benz Viano VIP",
+    "brand": "Mercedes-Benz",
+    "year": 2022,
+    "category": "van",
+    "tier": "vip",
+    "priceValue": 200,
+    "currency": "USD",
+    "sortOrderScore": 10100,
+    "seats": 7,
+    "badgeAr": "ليموزين عائلات ووفود",
+    "badgeEn": "VIP Delegation Van",
+    "specsAr": [
+      "مقصورة رجال أعمال 7 ركاب",
+      "مثالية للمطار والوفود",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "7-Seat Executive Cabin",
+      "Airport & Delegations",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود VIP (داخلي مضاء)",
+        "labelEn": "Black VIP Lounge",
+        "image": "/images/cars/viano-2022-1.jpg"
+      },
+      {
+        "labelAr": "أسود كلاسيك",
+        "labelEn": "Classic Black",
+        "image": "/images/cars/viano-2022-2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "rr-sport-2022",
+    "nameAr": "رانج روفر سبورت",
+    "nameEn": "Range Rover Sport",
+    "brand": "Land Rover",
+    "year": 2022,
+    "category": "suv",
+    "tier": "vip",
+    "priceValue": 200,
+    "currency": "USD",
+    "sortOrderScore": 10150,
+    "seats": 5,
+    "badgeAr": "متاح لونين • VIP",
+    "badgeEn": "2 Colors • VIP",
+    "specsAr": [
+      "أداء رياضي وفخامة",
+      "متاح أسود ورمادي",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Dynamic Luxury SUV",
+      "Black & Grey Available",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود سانتوريني",
+        "labelEn": "Santorini Black",
+        "image": "/images/cars/rr-sport-2022-black.jpg"
+      },
+      {
+        "labelAr": "رمادي ميتاليك",
+        "labelEn": "Carpathian Grey",
+        "image": "/images/cars/rr-sport-2022-grey.jpg"
+      },
+      {
+        "labelAr": "إطلالة خلفية (أسود)",
+        "labelEn": "Black Rear View",
+        "image": "/images/cars/rr-sport-2022-black-rear.jpg"
+      }
+    ]
+  },
+  {
+    "id": "land-cruiser-2024",
+    "nameAr": "تويوتا لاند كروزر",
+    "nameEn": "Toyota Land Cruiser",
+    "brand": "Toyota",
+    "year": 2024,
+    "category": "suv",
+    "tier": "vip",
+    "priceValue": 275,
+    "currency": "USD",
+    "sortOrderScore": 13750,
+    "seats": 7,
+    "badgeAr": "اختيار ضيوف الخليج",
+    "badgeEn": "Gulf Guests Favorite",
+    "specsAr": [
+      "فئة 300 الجديدة 2024",
+      "7 ركاب • هيبة وثبات",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "LC300 Series 2024",
+      "7 Seats • Prestige",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أبيض لؤلؤي",
+        "labelEn": "Pearl White",
+        "image": "/images/cars/land-cruiser-2024.jpg"
+      }
+    ]
+  },
+  {
+    "id": "rr-vogue-2026",
+    "nameAr": "رانج روفر فوج",
+    "nameEn": "Range Rover Vogue",
+    "brand": "Land Rover",
+    "year": 2026,
+    "category": "suv",
+    "tier": "vip",
+    "priceValue": 500,
+    "currency": "USD",
+    "sortOrderScore": 25000,
+    "seats": 5,
+    "badgeAr": "فئة ملكية 2026",
+    "badgeEn": "Royal Edition 2026",
+    "specsAr": [
+      "الشكل الجديد 2026",
+      "فخامة بلا حدود",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "2026 Flagship Vogue",
+      "Ultra Luxury Cabin",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود ملكي (أمامية)",
+        "labelEn": "Royal Black Front",
+        "image": "/images/cars/rr-vogue-2026-front.jpg"
+      },
+      {
+        "labelAr": "أسود ملكي (خلفية)",
+        "labelEn": "Royal Black Rear",
+        "image": "/images/cars/rr-vogue-2026-rear.jpg"
+      }
+    ]
+  },
+  {
+    "id": "g63-2022",
+    "nameAr": "مرسيدس G63 AMG",
+    "nameEn": "Mercedes-AMG G63",
+    "brand": "Mercedes-Benz",
+    "year": 2022,
+    "category": "suv",
+    "tier": "vip",
+    "priceValue": 500,
+    "currency": "USD",
+    "sortOrderScore": 25050,
+    "seats": 5,
+    "badgeAr": "متاح 3 ألوان • VIP",
+    "badgeEn": "3 Colors • Iconic VIP",
+    "specsAr": [
+      "جي كلاس AMG الأصلية",
+      "أسود / رمادي / أزرق",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Iconic AMG G-Class",
+      "Black / Grey / Blue",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود مطفي/لامع",
+        "labelEn": "Obsidian Black",
+        "image": "/images/cars/g63-2022-black.jpg"
+      },
+      {
+        "labelAr": "رمادي سيلينايت",
+        "labelEn": "Selenite Grey",
+        "image": "/images/cars/g63-2022-grey.jpg"
+      },
+      {
+        "labelAr": "أزرق تشاينا",
+        "labelEn": "China Blue",
+        "image": "/images/cars/g63-2022-blue.jpg"
+      },
+      {
+        "labelAr": "زاوية الأهرامات",
+        "labelEn": "Pyramids Edition",
+        "image": "/images/cars/g63-2022-grey-2.jpg"
+      }
+    ]
+  },
+  {
+    "id": "patrol-2026",
+    "nameAr": "نيسان باترول",
+    "nameEn": "Nissan Patrol",
+    "brand": "Nissan",
+    "year": 2026,
+    "category": "suv",
+    "tier": "vip",
+    "priceValue": 650,
+    "currency": "USD",
+    "sortOrderScore": 32500,
+    "seats": 7,
+    "badgeAr": "إصدار 2026 الحصري",
+    "badgeEn": "2026 Flagship Exclusive",
+    "specsAr": [
+      "بطل الدروب الجديد 2026",
+      "7 ركاب • قمة الفخامة",
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "All-New 2026 Patrol",
+      "7 Seats • Ultra Flagship",
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "أسود × لمسات حمراء",
+        "labelEn": "Black Sport Edition",
+        "image": "/images/cars/patrol-2026.jpg"
+      }
+    ]
+  }
+]

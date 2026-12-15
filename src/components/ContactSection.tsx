@@ -1,14 +1,15 @@
 import { Check, Copy, ExternalLink, Instagram, MapPin, MessageCircle, Phone, UserCheck } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { COMPANY_INFO, Lang, UI_COPY } from '../data/content';
-import { FLEET_CARS } from '../data/fleet';
+import { FleetCar } from '../data/fleet';
 import { buildFormWhatsappUrl, formatPrice } from '../utils/whatsapp';
 
 interface ContactSectionProps {
   lang: Lang;
+  cars: FleetCar[];
 }
 
-export function ContactSection({ lang }: ContactSectionProps) {
+export function ContactSection({ lang, cars }: ContactSectionProps) {
   const t = UI_COPY[lang];
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
@@ -96,7 +97,7 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   className="w-full rounded-xl border border-white/10 bg-obsidian-950 px-4 py-3 text-sm text-white outline-none transition focus:border-gold-400"
                 >
                   <option value="">{t.contact.form.anyCar}</option>
-                  {FLEET_CARS.map((c) => {
+                  {cars.map((c) => {
                     const label = `${lang === 'ar' ? c.nameAr : c.nameEn} (${c.year}) — ${formatPrice(c, lang)}`;
                     return (
                       <option key={c.id} value={label}>

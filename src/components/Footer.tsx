@@ -4,9 +4,10 @@ import { buildGeneralWhatsappUrl } from '../utils/whatsapp';
 
 interface FooterProps {
   lang: Lang;
+  onOpenAdmin?: () => void;
 }
 
-export function Footer({ lang }: FooterProps) {
+export function Footer({ lang, onOpenAdmin }: FooterProps) {
   const t = UI_COPY[lang];
   const year = new Date().getFullYear();
 
@@ -24,9 +25,20 @@ export function Footer({ lang }: FooterProps) {
             </div>
           </div>
 
-          <p className="text-xs text-zinc-500">
-            © {year} {t.brandName} — {t.footer.rights}
-          </p>
+          <div className="flex flex-col items-center gap-2 sm:items-end">
+            <p className="text-xs text-zinc-500">
+              © {year} {t.brandName} — {t.footer.rights}
+            </p>
+            {onOpenAdmin && (
+              <button
+                type="button"
+                onClick={onOpenAdmin}
+                className="text-[11px] font-medium text-zinc-600 transition hover:text-gold-400"
+              >
+                {lang === 'ar' ? 'لوحة إدارة الأسطول' : 'Fleet Admin Panel'}
+              </button>
+            )}
+          </div>
         </div>
       </footer>
 
