@@ -1,4 +1,4 @@
-import { ExternalLink, Instagram, MapPin, MessageCircle, Phone, UserCheck } from 'lucide-react';
+import { Check, Copy, ExternalLink, Instagram, MapPin, MessageCircle, Phone, UserCheck } from 'lucide-react';
 import { FormEvent, useState } from 'react';
 import { COMPANY_INFO, Lang, UI_COPY } from '../data/content';
 import { FLEET_CARS } from '../data/fleet';
@@ -15,6 +15,17 @@ export function ContactSection({ lang }: ContactSectionProps) {
   const [carChoice, setCarChoice] = useState<string>('');
   const [date, setDate] = useState('');
   const [notes, setNotes] = useState('');
+  const [copied, setCopied] = useState(false);
+
+  const handleCopyPhone = async () => {
+    try {
+      await navigator.clipboard.writeText(COMPANY_INFO.phoneDisplay);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Ignore clipboard failure in restricted contexts
+    }
+  };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -26,7 +37,10 @@ export function ContactSection({ lang }: ContactSectionProps) {
       date,
       notes,
     });
-    window.open(url, '_blank', 'noopener,noreferrer');
+    const popup = window.open(url, '_blank', 'noopener,noreferrer');
+    if (!popup) {
+      window.location.href = url;
+    }
   };
 
   return (
@@ -154,13 +168,32 @@ export function ContactSection({ lang }: ContactSectionProps) {
                   </div>
                   <div>
                     <p className="text-xs text-zinc-400">{t.contact.phoneLabel}</p>
-                    <a
-                      href={`tel:${COMPANY_INFO.phoneInternationalDisplay.replace(/\s+/g, '')}`}
-                      dir="ltr"
-                      className="mt-0.5 inline-block text-base font-extrabold text-gold-300 hover:underline"
-                    >
-                      {COMPANY_INFO.phoneDisplay} ({COMPANY_INFO.phoneInternationalDisplay})
-                    </a>
+                    <div className="mt-0.5 flex flex-wrap items-center gap-2">
+                      <a
+                        href={`tel:${COMPANY_INFO.phoneInternationalDisplay.replace(/\s+/g, '')}`}
+                        dir="ltr"
+                        className="inline-block text-base font-extrabold text-gold-300 hover:underline"
+                      >
+                        {COMPANY_INFO.phoneDisplay} ({COMPANY_INFO.phoneInternationalDisplay})
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopyPhone}
+                        className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-obsidian-900 px-2.5 py-1 text-[11px] font-semibold text-zinc-300 transition hover:border-gold-400/50 hover:text-gold-200"
+                      >
+                        {copied ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-400" />
+                            <span>{lang === 'ar' ? 'تم النسخ' : 'Copied'}</span>
+                          </>
+                        ) : (
+                          <>
+                            <Copy className="h-3.5 w-3.5" />
+                            <span>{lang === 'ar' ? 'نسخ' : 'Copy'}</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
                 </div>
 

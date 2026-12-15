@@ -1,5 +1,6 @@
 import { Building2, CarFront, Compass, MessageCircle, Plane } from 'lucide-react';
-import { COMPANY_INFO, Lang, UI_COPY } from '../data/content';
+import { Lang, UI_COPY } from '../data/content';
+import { buildWhatsappUrl } from '../utils/whatsapp';
 
 interface ServicesSectionProps {
   lang: Lang;
@@ -32,7 +33,7 @@ export function ServicesSection({ lang }: ServicesSectionProps) {
               lang === 'ar'
                 ? `السلام عليكم شركة الخليج، أرغب في الاستفسار عن خدمة: ${item.title}`
                 : `Hello Al-Khaleej, I would like to inquire about: ${item.title}`;
-            const waUrl = `https://wa.me/${COMPANY_INFO.whatsappInternational}?text=${encodeURIComponent(msg)}`;
+            const waUrl = buildWhatsappUrl(msg);
 
             return (
               <div

@@ -9,6 +9,12 @@ export function formatPrice(car: FleetCar, lang: Lang): string {
   return lang === 'ar' ? `${num} ج.م` : `${num} EGP`;
 }
 
+export function buildWhatsappUrl(message: string): string {
+  return `https://api.whatsapp.com/send?phone=${COMPANY_INFO.whatsappInternational}&text=${encodeURIComponent(
+    message
+  )}`;
+}
+
 export function buildCarWhatsappUrl(
   car: FleetCar,
   lang: Lang,
@@ -39,7 +45,7 @@ export function buildCarWhatsappUrl(
           .filter(Boolean)
           .join('\n');
 
-  return `https://wa.me/${COMPANY_INFO.whatsappInternational}?text=${encodeURIComponent(message)}`;
+  return buildWhatsappUrl(message);
 }
 
 export function buildGeneralWhatsappUrl(lang: Lang): string {
@@ -47,7 +53,7 @@ export function buildGeneralWhatsappUrl(lang: Lang): string {
     lang === 'ar'
       ? 'السلام عليكم شركة الخليج، أرغب في الاستفسار عن حجز سيارة.'
       : 'Hello Al-Khaleej, I would like to inquire about booking a vehicle.';
-  return `https://wa.me/${COMPANY_INFO.whatsappInternational}?text=${encodeURIComponent(msg)}`;
+  return buildWhatsappUrl(msg);
 }
 
 export function buildFormWhatsappUrl(params: {
@@ -82,5 +88,5 @@ export function buildFormWhatsappUrl(params: {
           .filter(Boolean)
           .join('\n');
 
-  return `https://wa.me/${COMPANY_INFO.whatsappInternational}?text=${encodeURIComponent(msg)}`;
+  return buildWhatsappUrl(msg);
 }
