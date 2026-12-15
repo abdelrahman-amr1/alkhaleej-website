@@ -12,7 +12,7 @@ export const COMPANY_INFO = {
     'https://www.google.com/maps/search/?api=1&query=28+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%B3%D9%88%D8%AF%D8%A7%D9%86+%D8%A7%D9%84%D8%AC%D9%8A%D8%B2%D8%A9+%D9%85%D8%B5%D8%B1',
   instagramUrl: 'https://www.instagram.com/elkhaleg_tourism/',
   instagramHandle: '@elkhaleg_tourism',
-  facebookUrl: 'https://www.facebook.com/gulfrentacargrc/',
+  facebookUrl: 'https://www.facebook.com/Gulf.rentcar',
   facebookHandle: 'Gulf.rentcar',
 };
 
