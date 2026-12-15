@@ -1,0 +1,43 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html[dir='rtl'] body {
+    font-family: 'Cairo', system-ui, sans-serif;
+  }
+  html[dir='ltr'] body {
+    font-family: 'Plus Jakarta Sans', 'Cairo', system-ui, sans-serif;
+  }
+}
+
+.gold-gradient-text {
+  background: linear-gradient(135deg, #f8e5a7 0%, #d4af37 45%, #b3871c 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-border-glow {
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.08), 0 20px 50px -20px rgba(0, 0, 0, 0.85);
+}
+
+.glass-panel {
+  background: linear-gradient(160deg, rgba(23, 24, 32, 0.86) 0%, rgba(11, 11, 15, 0.94) 100%);
+  backdrop-filter: blur(18px);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060608;
+}
+::-webkit-scrollbar-thumb {
+  background: #2b2d3a;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d4af37;
+}
