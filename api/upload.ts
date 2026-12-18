@@ -1,5 +1,6 @@
 import {
   getEnvConfig,
+  getTrialStatus,
   githubGetFile,
   githubPutFile,
   verifyAdminToken,
@@ -25,6 +26,10 @@ function hasValidImageMagicBytes(buf: Buffer, ext: string): boolean {
 }
 
 export async function POST(request: Request) {
+  const trial = getTrialStatus();
+  if (trial.expired) {
+    return Response.json({ error: 'TRIAL_EXPIRED' }, { status: 403 });
+  }
   const { authSecret, githubToken } = getEnvConfig();
   const user = verifyAdminToken(request, authSecret);
   if (!user) {

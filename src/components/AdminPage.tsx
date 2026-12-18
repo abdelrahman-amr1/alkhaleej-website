@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   ArrowRight,
   CheckCircle2,
+  Clock,
   Edit3,
   Eye,
   EyeOff,
@@ -9,9 +10,12 @@ import {
   Loader2,
   Lock,
   LogOut,
+  MessageCircle,
+  PhoneCall,
   Plus,
   Save,
   Search,
+  ShieldAlert,
   Trash2,
   Upload,
   X,
@@ -25,7 +29,31 @@ interface AdminPageProps {
   onExitAdmin: () => void;
 }
 
+interface TrialState {
+  subscriptionActive: boolean;
+  expired: boolean;
+  startAt: number;
+  expiresAt: number;
+  serverOffsetMs: number;
+}
+
 const SESSION_KEY = 'alkhaleej_admin_token';
+const DEV_PHONE_DISPLAY = '01128007078';
+const DEV_WHATSAPP_URL = `https://api.whatsapp.com/send?phone=201128007078&text=${encodeURIComponent(
+  'السلام عليكم م. عبدالرحمن عمرو، أرغب في تأكيد وتفعيل اشتراك لوحة إدارة موقع شركة الخليج.'
+)}`;
+const DEFAULT_TRIAL_START = Date.parse('2026-12-18T17:45:00+02:00');
+const DEFAULT_TRIAL_END = Date.parse('2026-12-23T17:45:00+02:00');
+
+function formatCountdown(ms: number) {
+  const safe = Math.max(0, ms);
+  const totalSec = Math.floor(safe / 1000);
+  const days = Math.floor(totalSec / 86400);
+  const hours = Math.floor((totalSec % 86400) / 3600);
+  const minutes = Math.floor((totalSec % 3600) / 60);
+  const seconds = totalSec % 60;
+  return { days, hours, minutes, seconds };
+}
 
 async function compressImageToBase64(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -108,6 +136,62 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
   const [newColorEn, setNewColorEn] = useState('');
   const [localPreviews, setLocalPreviews] = useState<Record<string, string>>({});
 
+  const [trial, setTrial] = useState<TrialState>({
+    subscriptionActive: false,
+    expired: Date.now() >= DEFAULT_TRIAL_END,
+    startAt: DEFAULT_TRIAL_START,
+    expiresAt: DEFAULT_TRIAL_END,
+    serverOffsetMs: 0,
+  });
+  const [nowTick, setNowTick] = useState(() => Date.now());
+
+  // Sync authoritative 5-day trial status from server (without requiring login)
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch('/api/auth?mode=status');
+        if (!res.ok) return;
+        const data = (await res.json()) as {
+          trial?: {
+            subscriptionActive: boolean;
+            expired: boolean;
+            serverNow: number;
+            startAt: number;
+            expiresAt: number;
+          };
+        };
+        if (data.trial) {
+          const offset = data.trial.serverNow - Date.now();
+          setTrial({
+            subscriptionActive: data.trial.subscriptionActive,
+            expired: data.trial.expired,
+            startAt: data.trial.startAt,
+            expiresAt: data.trial.expiresAt,
+            serverOffsetMs: offset,
+          });
+          if (data.trial.expired) {
+            sessionStorage.removeItem(SESSION_KEY);
+            setToken('');
+          }
+        }
+      } catch {
+        // Keep local defaults if offline
+      }
+    })();
+  }, []);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => setNowTick(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const effectiveNow = nowTick + trial.serverOffsetMs;
+  const remainingMs = Math.max(0, trial.expiresAt - effectiveNow);
+  const totalTrialMs = Math.max(1, trial.expiresAt - trial.startAt);
+  const progressPct = Math.min(100, Math.max(4, Math.round((remainingMs / totalTrialMs) * 100)));
+  const isTrialExpired = !trial.subscriptionActive && (trial.expired || remainingMs <= 0);
+  const cd = formatCountdown(remainingMs);
+
   // Verify existing session and load latest fleet from GitHub API when authenticated
   useEffect(() => {
     if (!token) return;
@@ -154,6 +238,10 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
         githubConfigured?: boolean;
         error?: string;
       };
+      if (res.status === 403 && data.error === 'TRIAL_EXPIRED') {
+        setTrial((prev) => ({ ...prev, expired: true }));
+        return;
+      }
       if (!res.ok || !data.token) {
         setAuthError(
           res.status === 429
@@ -322,25 +410,163 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
     return [...list].sort((a, b) => a.sortOrderScore - b.sortOrderScore);
   }, [cars, search]);
 
-  // === LOGIN VIEW ===
-  if (!token) {
+  const trialBanner = !trial.subscriptionActive ? (
+    <div className="border-b border-amber-400/35 bg-gradient-to-l from-amber-500/15 via-obsidian-900 to-obsidian-950 px-4 py-3 text-white">
+      <div className="mx-auto flex max-w-7xl flex-col gap-2.5 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-1 flex-col gap-1.5">
+          <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-0.5 text-xs font-extrabold text-amber-300 ring-1 ring-amber-400/40">
+              <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" />
+              <span>فترة تجربة مبدئية (SaaS)</span>
+            </span>
+            <span className="font-bold text-white">
+              متبقي لتأكيد الاشتراك:{' '}
+              <span className="text-amber-300">
+                {cd.days} يوم • {String(cd.hours).padStart(2, '0')} ساعة :{' '}
+                {String(cd.minutes).padStart(2, '0')} دقيقة :{' '}
+                {String(cd.seconds).padStart(2, '0')} ثانية
+              </span>
+            </span>
+          </div>
+
+          {/* Animated Loading / Countdown Progress Bar */}
+          <div className="flex items-center gap-3">
+            <div className="h-2 flex-1 overflow-hidden rounded-full bg-white/10">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-amber-400 via-gold-400 to-emerald-400 transition-all duration-1000"
+                style={{ width: `${progressPct}%` }}
+              />
+            </div>
+            <span className="shrink-0 text-[11px] font-semibold text-zinc-300">
+              جاري انتظار تأكيد التفعيل ({progressPct}%)
+            </span>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <a
+            href={DEV_WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-2 text-xs font-extrabold text-white shadow-lg transition hover:brightness-110"
+          >
+            <MessageCircle className="h-4 w-4" />
+            <span>تواصل مع المطور لتأكيد الاشتراك</span>
+          </a>
+          <a
+            href={`tel:+2${DEV_PHONE_DISPLAY}`}
+            dir="ltr"
+            className="inline-flex items-center gap-1.5 rounded-full border border-gold-400/35 bg-obsidian-950 px-3.5 py-2 text-xs font-bold text-gold-300 transition hover:border-gold-400"
+          >
+            <PhoneCall className="h-3.5 w-3.5" />
+            <span>{DEV_PHONE_DISPLAY}</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  ) : null;
+
+  // === HARD LOCK VIEW WHEN 5-DAY TRIAL EXPIRES ===
+  if (isTrialExpired) {
     return (
       <div
         dir="rtl"
-        className="flex min-h-screen items-center justify-center bg-obsidian-950 px-4 py-12 text-white"
+        className="flex min-h-screen flex-col items-center justify-center bg-obsidian-950 px-4 py-12 text-white"
       >
-        <div className="glass-panel gold-border-glow w-full max-w-md rounded-3xl p-7 sm:p-9">
-          <div className="flex flex-col items-center text-center">
-            <img src="/images/logo.png" alt="شركة الخليج" className="h-14 w-auto object-contain" />
-            <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-gold-400/30 bg-gold-400/10 px-3.5 py-1 text-xs font-bold text-gold-300">
-              <Lock className="h-3.5 w-3.5" />
-              <span>لوحة إدارة الأسطول والأسعار</span>
-            </div>
-            <h1 className="mt-3 text-xl font-extrabold text-white">تسجيل دخول الإدارة</h1>
-            <p className="mt-1 text-xs text-zinc-400">
-              تعديل الأسعار، إضافة سيارات، ورفع صور جديدة مباشرة
+        <div className="glass-panel gold-border-glow w-full max-w-lg rounded-3xl p-7 text-center sm:p-10">
+          <img
+            src="/images/logo.png"
+            alt="شركة الخليج"
+            className="mx-auto h-14 w-auto object-contain"
+          />
+          <div className="mx-auto mt-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl border border-red-500/35 bg-red-500/15 text-red-400">
+            <ShieldAlert className="h-8 w-8" />
+          </div>
+
+          <h1 className="mt-5 text-2xl font-extrabold text-white">
+            انتهت الفترة التجريبية (5 أيام)
+          </h1>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-300">
+            تم إيقاف لوحة الإدارة مؤقتاً لانتهاء مدة التجربة. لتأكيد الاشتراك وتفعيل اللوحة بشكل دائم
+            يرجى التواصل مع المطور مباشرة:
+          </p>
+
+          <div className="mt-5 rounded-2xl border border-gold-400/25 bg-obsidian-900/90 p-4 text-xs text-zinc-300">
+            <p className="font-extrabold text-gold-300">
+              المهندس عبدالرحمن عمرو للابتكار التقني
+            </p>
+            <p className="mt-1">
+              هاتف وواتساب: <strong dir="ltr">{DEV_PHONE_DISPLAY}</strong>
             </p>
           </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={DEV_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex flex-1 items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-5 py-3.5 text-sm font-extrabold text-white shadow-lg transition hover:brightness-110"
+            >
+              <MessageCircle className="h-5 w-5" />
+              <span>تواصل مع المطور لتأكيد الاشتراك</span>
+            </a>
+
+            <a
+              href={`tel:+2${DEV_PHONE_DISPLAY}`}
+              className="inline-flex items-center justify-center gap-2 rounded-2xl border border-gold-400/35 bg-obsidian-850 px-5 py-3.5 text-sm font-bold text-gold-200 transition hover:border-gold-400"
+            >
+              <PhoneCall className="h-4 w-4" />
+              <span>اتصال مباشر</span>
+            </a>
+          </div>
+
+          <button
+            type="button"
+            onClick={onExitAdmin}
+            className="mt-6 inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-zinc-400 transition hover:text-gold-300"
+          >
+            <ArrowRight className="h-3.5 w-3.5" />
+            <span>العودة إلى الموقع الرئيسي</span>
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // === LOGIN VIEW ===
+  if (!token) {
+    return (
+      <div dir="rtl" className="flex min-h-screen flex-col bg-obsidian-950 text-white">
+        {trialBanner}
+        <div className="flex flex-1 items-center justify-center px-4 py-10">
+          <div className="glass-panel gold-border-glow w-full max-w-md rounded-3xl p-7 sm:p-9">
+            <div className="flex flex-col items-center text-center">
+              <img src="/images/logo.png" alt="شركة الخليج" className="h-14 w-auto object-contain" />
+              <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-gold-400/30 bg-gold-400/10 px-3.5 py-1 text-xs font-bold text-gold-300">
+                <Clock className="h-3.5 w-3.5" />
+                <span>تجريبي لمدة 5 أيام • متبقي {cd.days} يوم و {cd.hours} ساعة</span>
+              </div>
+              <h1 className="mt-3 text-xl font-extrabold text-white">تسجيل دخول الإدارة</h1>
+              <p className="mt-1 text-xs text-zinc-400">
+                تعديل الأسعار، إضافة سيارات، ورفع صور جديدة مباشرة
+              </p>
+            </div>
+
+            {/* Mandatory Developer Activation Callout visible WITHOUT logging in */}
+            <div className="mt-5 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-3.5 text-center">
+              <p className="text-xs font-bold text-emerald-200">
+                لتفعيل الاشتراك الدائم واستلام بيانات الدخول الكاملة:
+              </p>
+              <a
+                href={DEV_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2.5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 px-4 py-2.5 text-xs font-extrabold text-white shadow-md transition hover:brightness-110"
+              >
+                <MessageCircle className="h-4 w-4" />
+                <span>تواصل مع المطور م. عبدالرحمن عمرو ({DEV_PHONE_DISPLAY})</span>
+              </a>
+            </div>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <input
@@ -415,6 +641,7 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
             <ArrowRight className="h-3.5 w-3.5" />
             <span>العودة إلى الموقع الرئيسي</span>
           </button>
+          </div>
         </div>
       </div>
     );
@@ -423,6 +650,7 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
   // === ADMIN DASHBOARD VIEW ===
   return (
     <div dir="rtl" className="min-h-screen bg-obsidian-950 pb-20 text-white">
+      {trialBanner}
       {/* Top Bar */}
       <header className="sticky top-0 z-40 border-b border-gold-400/20 bg-obsidian-900/90 backdrop-blur-xl">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">

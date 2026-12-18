@@ -1,5 +1,6 @@
 import {
   getEnvConfig,
+  getTrialStatus,
   githubGetFile,
   githubPutFile,
   verifyAdminToken,
@@ -104,6 +105,10 @@ function validateAndSanitizeCars(rawCars: unknown[]): unknown[] | null {
 }
 
 export async function GET(request: Request) {
+  const trial = getTrialStatus();
+  if (trial.expired) {
+    return Response.json({ error: 'TRIAL_EXPIRED' }, { status: 403 });
+  }
   const { authSecret, githubToken } = getEnvConfig();
   // Protect GitHub API reads behind Admin auth so bots cannot exhaust GitHub rate limits
   const user = verifyAdminToken(request, authSecret);
@@ -136,6 +141,10 @@ export async function GET(request: Request) {
 }
 
 export async function PUT(request: Request) {
+  const trial = getTrialStatus();
+  if (trial.expired) {
+    return Response.json({ error: 'TRIAL_EXPIRED' }, { status: 403 });
+  }
   const { authSecret, githubToken } = getEnvConfig();
   const user = verifyAdminToken(request, authSecret);
   if (!user) {

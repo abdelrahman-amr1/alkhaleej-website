@@ -3,6 +3,7 @@ import {
   clearLoginFailures,
   getClientIp,
   getEnvConfig,
+  getTrialStatus,
   recordLoginFailure,
   signAdminToken,
   timingSafeEqualStr,
@@ -10,19 +11,43 @@ import {
 } from './_utils.js';
 
 export async function GET(request: Request) {
+  const url = new URL(request.url);
+  const trial = getTrialStatus();
+
+  if (url.searchParams.get('mode') === 'status') {
+    return Response.json({ trial });
+  }
+
+  if (trial.expired) {
+    return Response.json({ error: 'TRIAL_EXPIRED', trial }, { status: 403 });
+  }
+
   const { authSecret, githubToken } = getEnvConfig();
   const user = verifyAdminToken(request, authSecret);
   if (!user) {
-    return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    return Response.json({ error: 'Unauthorized', trial }, { status: 401 });
   }
   return Response.json({
     authenticated: true,
     username: user,
     githubConfigured: Boolean(githubToken),
+    trial,
   });
 }
 
 export async function POST(request: Request) {
+  const trial = getTrialStatus();
+  if (trial.expired) {
+    return Response.json(
+      {
+        error: 'TRIAL_EXPIRED',
+        message: 'انتهت الفترة التجريبية (5 أيام). يرجى التواصل مع المطور لتأكيد الاشتراك.',
+        trial,
+      },
+      { status: 403 }
+    );
+  }
+
   const { adminUser, adminPass, authSecret, githubToken } = getEnvConfig();
 
   if (!adminUser || !adminPass) {

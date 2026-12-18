@@ -2,6 +2,37 @@ import crypto from 'node:crypto';
 
 const DEFAULT_REPO = 'abdelrahman-amr1/alkhaleej-website';
 const DEFAULT_BRANCH = 'main';
+const DEFAULT_TRIAL_START = '2026-12-18T17:45:00+02:00';
+const DEFAULT_TRIAL_END = '2026-12-23T17:45:00+02:00';
+
+export interface TrialStatus {
+  subscriptionActive: boolean;
+  expired: boolean;
+  serverNow: number;
+  startAt: number;
+  expiresAt: number;
+  remainingMs: number;
+}
+
+export function getTrialStatus(): TrialStatus {
+  const subscriptionActive = (process.env.SUBSCRIPTION_ACTIVE || '').trim().toLowerCase() === 'true';
+  const startAt = Date.parse(DEFAULT_TRIAL_START);
+  const envEnd = (process.env.TRIAL_EXPIRES_AT || '').trim();
+  const parsedEnd = envEnd ? Date.parse(envEnd) : NaN;
+  const expiresAt = Number.isFinite(parsedEnd) ? parsedEnd : Date.parse(DEFAULT_TRIAL_END);
+  const serverNow = Date.now();
+  const remainingMs = Math.max(0, expiresAt - serverNow);
+  const expired = !subscriptionActive && serverNow >= expiresAt;
+
+  return {
+    subscriptionActive,
+    expired,
+    serverNow,
+    startAt,
+    expiresAt,
+    remainingMs,
+  };
+}
 
 // Per-instance brute-force rate limiter (Fluid Compute reuses warm instances)
 const LOGIN_WINDOW_MS = 15 * 60 * 1000;
