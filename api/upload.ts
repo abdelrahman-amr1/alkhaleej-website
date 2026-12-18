@@ -7,6 +7,23 @@ import {
 
 const ALLOWED_EXT = new Set(['jpg', 'jpeg', 'png', 'webp']);
 
+function hasValidImageMagicBytes(buf: Buffer, ext: string): boolean {
+  if (buf.length < 12) return false;
+  if (ext === 'jpg' || ext === 'jpeg') {
+    return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  }
+  if (ext === 'png') {
+    return buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  }
+  if (ext === 'webp') {
+    return (
+      buf.subarray(0, 4).toString('ascii') === 'RIFF' &&
+      buf.subarray(8, 12).toString('ascii') === 'WEBP'
+    );
+  }
+  return false;
+}
+
 export async function POST(request: Request) {
   const { authSecret, githubToken } = getEnvConfig();
   const user = verifyAdminToken(request, authSecret);
@@ -35,6 +52,14 @@ export async function POST(request: Request) {
     if (!base64Clean || base64Clean.length > 4_000_000) {
       return Response.json(
         { error: 'Image is empty or exceeds size limit (~3MB)' },
+        { status: 400 }
+      );
+    }
+
+    const decoded = Buffer.from(base64Clean, 'base64');
+    if (!hasValidImageMagicBytes(decoded, ext)) {
+      return Response.json(
+        { error: 'Invalid or corrupted image binary signature' },
         { status: 400 }
       );
     }

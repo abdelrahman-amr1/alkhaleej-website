@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+
+# Block aggressive AI scrapers from scraping private fleet catalog
+User-agent: GPTBot
+Disallow: /api/
+Disallow: /admin
+
+User-agent: CCBot
+Disallow: /

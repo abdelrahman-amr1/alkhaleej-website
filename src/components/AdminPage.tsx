@@ -89,6 +89,7 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
   const [token, setToken] = useState<string>(() => sessionStorage.getItem(SESSION_KEY) || '');
   const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [authLoading, setAuthLoading] = useState(false);
   const [authError, setAuthError] = useState('');
@@ -123,7 +124,9 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
         const info = (await res.json()) as { githubConfigured?: boolean };
         setGithubConfigured(Boolean(info.githubConfigured));
 
-        const fleetRes = await fetch('/api/fleet');
+        const fleetRes = await fetch('/api/fleet', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
         if (fleetRes.ok) {
           const data = (await fleetRes.json()) as { cars?: FleetCar[] | null };
           if (Array.isArray(data.cars) && data.cars.length > 0) {
@@ -144,7 +147,7 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
       const res = await fetch('/api/auth', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username, password, website: honeypot }),
       });
       const data = (await res.json()) as {
         token?: string;
@@ -153,7 +156,9 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
       };
       if (!res.ok || !data.token) {
         setAuthError(
-          res.status === 401
+          res.status === 429
+            ? 'تم حظر المحاولات مؤقتاً لكثرة المحاولات الخاطئة. انتظر دقائق وحاول مجدداً.'
+            : res.status === 401
             ? 'اسم المستخدم أو كلمة المرور غير صحيحة'
             : data.error || 'تعذر تسجيل الدخول — تأكد من إعدادات Vercel'
         );
@@ -338,6 +343,15 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
           </div>
 
           <form onSubmit={handleLogin} className="mt-6 space-y-4">
+            <input
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              value={honeypot}
+              onChange={(e) => setHoneypot(e.target.value)}
+              className="hidden"
+            />
             <div>
               <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
                 اسم المستخدم (Username)

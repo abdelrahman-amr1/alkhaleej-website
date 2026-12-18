@@ -1,5 +1,9 @@
 import {
+  checkLoginRateLimit,
+  clearLoginFailures,
+  getClientIp,
   getEnvConfig,
+  recordLoginFailure,
   signAdminToken,
   timingSafeEqualStr,
   verifyAdminToken,
@@ -31,15 +35,39 @@ export async function POST(request: Request) {
     );
   }
 
+  const ip = getClientIp(request);
+  const limit = checkLoginRateLimit(ip);
+  if (!limit.allowed) {
+    return Response.json(
+      { error: `Too many failed attempts. Try again in ${limit.retryAfterSec}s.` },
+      { status: 429, headers: { 'Retry-After': String(limit.retryAfterSec) } }
+    );
+  }
+
   try {
-    const body = (await request.json()) as { username?: string; password?: string };
+    const body = (await request.json()) as {
+      username?: string;
+      password?: string;
+      website?: string;
+    };
+
+    // Honeypot check: automated bots filling hidden fields are blocked
+    if (body.website && body.website.trim().length > 0) {
+      recordLoginFailure(ip);
+      return Response.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
     const username = (body.username || '').trim();
     const password = (body.password || '').trim();
 
     if (!timingSafeEqualStr(username, adminUser) || !timingSafeEqualStr(password, adminPass)) {
+      recordLoginFailure(ip);
+      // Small fixed delay to throttle brute-force bots
+      await new Promise((r) => setTimeout(r, 400));
       return Response.json({ error: 'Invalid username or password' }, { status: 401 });
     }
 
+    clearLoginFailures(ip);
     const token = signAdminToken(username, authSecret);
     return Response.json({
       token,

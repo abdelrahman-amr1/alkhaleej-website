@@ -3,27 +3,74 @@ import crypto from 'node:crypto';
 const DEFAULT_REPO = 'abdelrahman-amr1/alkhaleej-website';
 const DEFAULT_BRANCH = 'main';
 
+// Per-instance brute-force rate limiter (Fluid Compute reuses warm instances)
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const MAX_LOGIN_FAILS = 6;
+const loginFailures = new Map<string, { count: number; resetAt: number }>();
+
+export function getClientIp(request: Request): string {
+  const fwd = request.headers.get('x-forwarded-for');
+  if (fwd) return fwd.split(',')[0].trim();
+  return request.headers.get('x-real-ip') || 'unknown';
+}
+
+export function checkLoginRateLimit(ip: string): { allowed: boolean; retryAfterSec: number } {
+  const now = Date.now();
+  const rec = loginFailures.get(ip);
+  if (!rec || now > rec.resetAt) {
+    return { allowed: true, retryAfterSec: 0 };
+  }
+  if (rec.count >= MAX_LOGIN_FAILS) {
+    return { allowed: false, retryAfterSec: Math.max(1, Math.ceil((rec.resetAt - now) / 1000)) };
+  }
+  return { allowed: true, retryAfterSec: 0 };
+}
+
+export function recordLoginFailure(ip: string) {
+  const now = Date.now();
+  const rec = loginFailures.get(ip);
+  if (!rec || now > rec.resetAt) {
+    loginFailures.set(ip, { count: 1, resetAt: now + LOGIN_WINDOW_MS });
+  } else {
+    rec.count += 1;
+  }
+  // Cap map size against memory bloat
+  if (loginFailures.size > 2000) {
+    loginFailures.clear();
+  }
+}
+
+export function clearLoginFailures(ip: string) {
+  loginFailures.delete(ip);
+}
+
 export function getEnvConfig() {
+  const adminPass = (process.env.ADMIN_PASSWORD || '').trim();
+  const rawSecret = (process.env.AUTH_SECRET || adminPass).trim();
+  const authSecret = rawSecret
+    ? crypto.createHash('sha256').update(`alkhaleej-hmac-v1:${rawSecret}`).digest('hex')
+    : '';
+
   return {
     adminUser: (process.env.ADMIN_USERNAME || '').trim(),
-    adminPass: (process.env.ADMIN_PASSWORD || '').trim(),
-    authSecret: (process.env.AUTH_SECRET || process.env.ADMIN_PASSWORD || '').trim(),
+    adminPass,
+    authSecret,
     githubToken: (process.env.GITHUB_TOKEN || '').trim(),
     githubRepo: (process.env.GITHUB_REPO || DEFAULT_REPO).trim(),
     githubBranch: (process.env.GITHUB_BRANCH || DEFAULT_BRANCH).trim(),
   };
 }
 
+/** Constant-time equality using SHA-256 digests so input lengths are never leaked */
 export function timingSafeEqualStr(a: string, b: string): boolean {
-  const bufA = Buffer.from(a, 'utf8');
-  const bufB = Buffer.from(b, 'utf8');
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
+  const hashA = crypto.createHash('sha256').update(a, 'utf8').digest();
+  const hashB = crypto.createHash('sha256').update(b, 'utf8').digest();
+  return crypto.timingSafeEqual(hashA, hashB);
 }
 
 export function signAdminToken(username: string, secret: string): string {
   const payload = Buffer.from(
-    JSON.stringify({ u: username, exp: Date.now() + 12 * 60 * 60 * 1000 }),
+    JSON.stringify({ u: username, exp: Date.now() + 8 * 60 * 60 * 1000 }),
     'utf8'
   ).toString('base64url');
   const sig = crypto.createHmac('sha256', secret).update(payload).digest('base64url');

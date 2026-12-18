@@ -16,6 +16,7 @@ export function ContactSection({ lang, cars }: ContactSectionProps) {
   const [carChoice, setCarChoice] = useState<string>('');
   const [date, setDate] = useState('');
   const [notes, setNotes] = useState('');
+  const [honeypot, setHoneypot] = useState('');
   const [copied, setCopied] = useState(false);
 
   const handleCopyPhone = async () => {
@@ -30,6 +31,7 @@ export function ContactSection({ lang, cars }: ContactSectionProps) {
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
+    if (honeypot.trim().length > 0) return;
     const url = buildFormWhatsappUrl({
       lang,
       name,
@@ -59,6 +61,15 @@ export function ContactSection({ lang, cars }: ContactSectionProps) {
             <p className="mt-2 text-sm text-zinc-400">{t.contact.subtitle}</p>
 
             <form onSubmit={handleSubmit} className="mt-6 grid gap-4 sm:grid-cols-2">
+              <input
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                className="hidden"
+              />
               <div>
                 <label className="mb-1.5 block text-xs font-semibold text-zinc-300">
                   {t.contact.form.name}
