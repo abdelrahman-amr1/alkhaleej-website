@@ -1,54 +1,53 @@
 import {
-  ApiRequest,
-  ApiResponse,
   getEnvConfig,
-  parseJsonBody,
   signAdminToken,
   timingSafeEqualStr,
   verifyAdminToken,
-} from './_utils';
+} from './_utils.js';
 
-export default async function handler(req: ApiRequest, res: ApiResponse) {
+export async function GET(request: Request) {
+  const { authSecret, githubToken } = getEnvConfig();
+  const user = verifyAdminToken(request, authSecret);
+  if (!user) {
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+  return Response.json({
+    authenticated: true,
+    username: user,
+    githubConfigured: Boolean(githubToken),
+  });
+}
+
+export async function POST(request: Request) {
   const { adminUser, adminPass, authSecret, githubToken } = getEnvConfig();
 
-  if (req.method === 'GET') {
-    const user = verifyAdminToken(req.headers.authorization, authSecret);
-    if (!user) {
-      return res.status(401).json({ error: 'Unauthorized' });
-    }
-    return res.status(200).json({
-      authenticated: true,
-      username: user,
-      githubConfigured: Boolean(githubToken),
-    });
-  }
-
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
   if (!adminUser || !adminPass) {
-    return res.status(503).json({
-      error: 'Admin credentials not configured in Vercel Environment Variables (ADMIN_USERNAME, ADMIN_PASSWORD).',
-    });
+    return Response.json(
+      {
+        error:
+          'Admin credentials not configured in Vercel Environment Variables (ADMIN_USERNAME, ADMIN_PASSWORD).',
+      },
+      { status: 503 }
+    );
   }
 
   try {
-    const body = await parseJsonBody<{ username?: string; password?: string }>(req);
+    const body = (await request.json()) as { username?: string; password?: string };
     const username = (body.username || '').trim();
     const password = (body.password || '').trim();
 
     if (!timingSafeEqualStr(username, adminUser) || !timingSafeEqualStr(password, adminPass)) {
-      return res.status(401).json({ error: 'Invalid username or password' });
+      return Response.json({ error: 'Invalid username or password' }, { status: 401 });
     }
 
     const token = signAdminToken(username, authSecret);
-    return res.status(200).json({
+    return Response.json({
       token,
       username,
       githubConfigured: Boolean(githubToken),
     });
-  } catch {
-    return res.status(400).json({ error: 'Bad request' });
+  } catch (err) {
+    console.error('Auth POST error:', err);
+    return Response.json({ error: 'Bad request' }, { status: 400 });
   }
 }

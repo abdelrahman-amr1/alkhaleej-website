@@ -1,17 +1,5 @@
 import crypto from 'node:crypto';
 
-export interface ApiRequest {
-  method?: string;
-  headers: Record<string, string | string[] | undefined>;
-  body?: unknown;
-}
-
-export interface ApiResponse {
-  status: (code: number) => ApiResponse;
-  json: (data: unknown) => void;
-  setHeader: (name: string, value: string) => void;
-}
-
 const DEFAULT_REPO = 'abdelrahman-amr1/alkhaleej-website';
 const DEFAULT_BRANCH = 'main';
 
@@ -42,10 +30,9 @@ export function signAdminToken(username: string, secret: string): string {
   return `${payload}.${sig}`;
 }
 
-export function verifyAdminToken(authHeader: string | string[] | undefined, secret: string): string | null {
-  if (!secret || !authHeader) return null;
-  const raw = Array.isArray(authHeader) ? authHeader[0] : authHeader;
-  if (!raw.startsWith('Bearer ')) return null;
+export function verifyAdminToken(request: Request, secret: string): string | null {
+  const raw = request.headers.get('authorization');
+  if (!secret || !raw || !raw.startsWith('Bearer ')) return null;
   const token = raw.slice(7).trim();
   const parts = token.split('.');
   if (parts.length !== 2) return null;
@@ -62,16 +49,6 @@ export function verifyAdminToken(authHeader: string | string[] | undefined, secr
   } catch {
     return null;
   }
-}
-
-export async function parseJsonBody<T>(req: ApiRequest): Promise<T> {
-  if (req.body && typeof req.body === 'object') {
-    return req.body as T;
-  }
-  if (typeof req.body === 'string') {
-    return JSON.parse(req.body) as T;
-  }
-  throw new Error('Invalid JSON body');
 }
 
 interface GitHubFileResponse {

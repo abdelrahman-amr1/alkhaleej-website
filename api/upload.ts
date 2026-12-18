@@ -1,42 +1,42 @@
 import {
-  ApiRequest,
-  ApiResponse,
   getEnvConfig,
   githubGetFile,
   githubPutFile,
-  parseJsonBody,
   verifyAdminToken,
-} from './_utils';
+} from './_utils.js';
 
 const ALLOWED_EXT = new Set(['jpg', 'jpeg', 'png', 'webp']);
 
-export default async function handler(req: ApiRequest, res: ApiResponse) {
-  if (req.method !== 'POST') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
+export async function POST(request: Request) {
   const { authSecret, githubToken } = getEnvConfig();
-  const user = verifyAdminToken(req.headers.authorization, authSecret);
+  const user = verifyAdminToken(request, authSecret);
   if (!user) {
-    return res.status(401).json({ error: 'Unauthorized' });
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
   if (!githubToken) {
-    return res.status(503).json({
-      error: 'GITHUB_TOKEN is missing in Vercel Environment Variables.',
-    });
+    return Response.json(
+      { error: 'GITHUB_TOKEN is missing in Vercel Environment Variables.' },
+      { status: 503 }
+    );
   }
 
   try {
-    const body = await parseJsonBody<{ filename?: string; base64Data?: string }>(req);
+    const body = (await request.json()) as { filename?: string; base64Data?: string };
     const rawName = (body.filename || 'car.jpg').toLowerCase();
     const ext = rawName.split('.').pop() || 'jpg';
     if (!ALLOWED_EXT.has(ext)) {
-      return res.status(400).json({ error: 'Only jpg, jpeg, png, and webp images are allowed' });
+      return Response.json(
+        { error: 'Only jpg, jpeg, png, and webp images are allowed' },
+        { status: 400 }
+      );
     }
 
     const base64Clean = (body.base64Data || '').replace(/^data:image\/[a-z+]+;base64,/i, '').trim();
     if (!base64Clean || base64Clean.length > 4_000_000) {
-      return res.status(400).json({ error: 'Image is empty or exceeds size limit (~3MB)' });
+      return Response.json(
+        { error: 'Image is empty or exceeds size limit (~3MB)' },
+        { status: 400 }
+      );
     }
 
     const slug = rawName
@@ -55,13 +55,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       sha: existing?.sha,
     });
 
-    return res.status(200).json({
+    return Response.json({
       ok: true,
       url: `/images/cars/${safeFilename}`,
     });
   } catch (err) {
-    return res.status(500).json({
-      error: err instanceof Error ? err.message : 'Failed to upload image',
-    });
+    console.error('Upload POST error:', err);
+    return Response.json(
+      { error: err instanceof Error ? err.message : 'Failed to upload image' },
+      { status: 500 }
+    );
   }
 }

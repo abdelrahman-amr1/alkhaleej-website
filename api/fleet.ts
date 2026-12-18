@@ -1,59 +1,60 @@
 import {
-  ApiRequest,
-  ApiResponse,
   getEnvConfig,
   githubGetFile,
   githubPutFile,
-  parseJsonBody,
   verifyAdminToken,
-} from './_utils';
+} from './_utils.js';
 
 const FLEET_JSON_PATH = 'public/data/fleet.json';
 
-export default async function handler(req: ApiRequest, res: ApiResponse) {
-  const { authSecret, githubToken } = getEnvConfig();
-
-  if (req.method === 'GET') {
-    if (!githubToken) {
-      return res.status(200).json({ source: 'static', cars: null, githubConfigured: false });
-    }
-    try {
-      const file = await githubGetFile(FLEET_JSON_PATH);
-      if (!file) {
-        return res.status(404).json({ error: 'fleet.json not found' });
-      }
-      const decoded = Buffer.from(file.content.replace(/\n/g, ''), 'base64').toString('utf8');
-      return res.status(200).json({
-        source: 'github',
-        githubConfigured: true,
-        cars: JSON.parse(decoded),
-      });
-    } catch (err) {
-      return res.status(500).json({
-        error: err instanceof Error ? err.message : 'Failed to load fleet from GitHub',
-      });
-    }
-  }
-
-  if (req.method !== 'PUT') {
-    return res.status(405).json({ error: 'Method not allowed' });
-  }
-
-  const user = verifyAdminToken(req.headers.authorization, authSecret);
-  if (!user) {
-    return res.status(401).json({ error: 'Unauthorized' });
-  }
+export async function GET() {
+  const { githubToken } = getEnvConfig();
 
   if (!githubToken) {
-    return res.status(503).json({
-      error: 'GITHUB_TOKEN is missing in Vercel Environment Variables.',
-    });
+    return Response.json({ source: 'static', cars: null, githubConfigured: false });
   }
 
   try {
-    const body = await parseJsonBody<{ cars?: unknown[] }>(req);
+    const file = await githubGetFile(FLEET_JSON_PATH);
+    if (!file) {
+      return Response.json({ error: 'fleet.json not found' }, { status: 404 });
+    }
+    const decoded = Buffer.from(file.content.replace(/\n/g, ''), 'base64').toString('utf8');
+    return Response.json({
+      source: 'github',
+      githubConfigured: true,
+      cars: JSON.parse(decoded),
+    });
+  } catch (err) {
+    console.error('Fleet GET error:', err);
+    return Response.json(
+      { error: err instanceof Error ? err.message : 'Failed to load fleet from GitHub' },
+      { status: 500 }
+    );
+  }
+}
+
+export async function PUT(request: Request) {
+  const { authSecret, githubToken } = getEnvConfig();
+  const user = verifyAdminToken(request, authSecret);
+  if (!user) {
+    return Response.json({ error: 'Unauthorized' }, { status: 401 });
+  }
+
+  if (!githubToken) {
+    return Response.json(
+      { error: 'GITHUB_TOKEN is missing in Vercel Environment Variables.' },
+      { status: 503 }
+    );
+  }
+
+  try {
+    const body = (await request.json()) as { cars?: unknown[] };
     if (!Array.isArray(body.cars) || body.cars.length === 0) {
-      return res.status(400).json({ error: 'cars array is required and cannot be empty' });
+      return Response.json(
+        { error: 'cars array is required and cannot be empty' },
+        { status: 400 }
+      );
     }
 
     const existing = await githubGetFile(FLEET_JSON_PATH);
@@ -65,13 +66,15 @@ export default async function handler(req: ApiRequest, res: ApiResponse) {
       sha: existing?.sha,
     });
 
-    return res.status(200).json({
+    return Response.json({
       ok: true,
       count: body.cars.length,
     });
   } catch (err) {
-    return res.status(500).json({
-      error: err instanceof Error ? err.message : 'Failed to save fleet changes',
-    });
+    console.error('Fleet PUT error:', err);
+    return Response.json(
+      { error: err instanceof Error ? err.message : 'Failed to save fleet changes' },
+      { status: 500 }
+    );
   }
 }
