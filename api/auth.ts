@@ -41,7 +41,7 @@ export async function POST(request: Request) {
     return Response.json(
       {
         error: 'TRIAL_EXPIRED',
-        message: 'انتهت الفترة التجريبية (5 أيام). يرجى التواصل مع المطور لتأكيد الاشتراك.',
+        message: 'انتهت الفترة التجريبية (7 أيام). يرجى التواصل مع المطور لتأكيد الاشتراك.',
         trial,
       },
       { status: 403 }

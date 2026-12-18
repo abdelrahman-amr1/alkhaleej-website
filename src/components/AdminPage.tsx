@@ -42,8 +42,8 @@ const DEV_PHONE_DISPLAY = '01128007078';
 const DEV_WHATSAPP_URL = `https://api.whatsapp.com/send?phone=201128007078&text=${encodeURIComponent(
   'السلام عليكم م. عبدالرحمن عمرو، أرغب في تأكيد وتفعيل اشتراك لوحة إدارة موقع شركة الخليج.'
 )}`;
-const DEFAULT_TRIAL_START = Date.parse('2026-12-17T17:45:00+02:00');
-const DEFAULT_TRIAL_END = Date.parse('2026-12-22T18:30:00+02:00');
+const DEFAULT_TRIAL_START = Date.parse('2026-12-15T23:18:00+02:00');
+const DEFAULT_TRIAL_END = Date.parse('2026-12-22T23:18:00+02:00');
 
 function formatCountdown(ms: number) {
   const safe = Math.max(0, ms);
@@ -417,12 +417,13 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
           <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm">
             <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-400/20 px-3 py-0.5 text-xs font-extrabold text-amber-300 ring-1 ring-amber-400/40">
               <Loader2 className="h-3.5 w-3.5 animate-spin text-amber-300" />
-              <span>فترة تجربة مبدئية (SaaS)</span>
+              <span>فترة تجربة (7 أيام من الإطلاق)</span>
             </span>
             <span className="font-bold text-white">
               متبقي لتأكيد الاشتراك:{' '}
               <span className="text-amber-300">
-                {cd.days} يوم • {String(cd.hours).padStart(2, '0')} ساعة :{' '}
+                {cd.days} {cd.days >= 3 && cd.days <= 10 ? 'أيام' : 'يوم'} •{' '}
+                {String(cd.hours).padStart(2, '0')} ساعة :{' '}
                 {String(cd.minutes).padStart(2, '0')} دقيقة :{' '}
                 {String(cd.seconds).padStart(2, '0')} ثانية
               </span>
@@ -484,7 +485,7 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
           </div>
 
           <h1 className="mt-5 text-2xl font-extrabold text-white">
-            انتهت الفترة التجريبية (5 أيام)
+            انتهت الفترة التجريبية (7 أيام)
           </h1>
           <p className="mt-3 text-sm leading-relaxed text-zinc-300">
             تم إيقاف لوحة الإدارة مؤقتاً لانتهاء مدة التجربة. لتأكيد الاشتراك وتفعيل اللوحة بشكل دائم
@@ -544,7 +545,11 @@ export function AdminPage({ initialCars, onCarsPublished, onExitAdmin }: AdminPa
               <img src="/images/logo.png" alt="شركة الخليج" className="h-14 w-auto object-contain" />
               <div className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-gold-400/30 bg-gold-400/10 px-3.5 py-1 text-xs font-bold text-gold-300">
                 <Clock className="h-3.5 w-3.5" />
-                <span>تجريبي لمدة 5 أيام • متبقي {cd.days} يوم و {cd.hours} ساعة</span>
+                <span>
+                  تجريبي لمدة 7 أيام • متبقي {cd.days}{' '}
+                  {cd.days >= 3 && cd.days <= 10 ? 'أيام' : 'يوم'}
+                  {cd.hours > 0 ? ` و ${cd.hours} ساعة` : ''}
+                </span>
               </div>
               <h1 className="mt-3 text-xl font-extrabold text-white">تسجيل دخول الإدارة</h1>
               <p className="mt-1 text-xs text-zinc-400">
