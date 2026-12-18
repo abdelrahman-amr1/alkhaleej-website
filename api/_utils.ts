@@ -2,8 +2,8 @@ import crypto from 'node:crypto';
 
 const DEFAULT_REPO = 'abdelrahman-amr1/alkhaleej-website';
 const DEFAULT_BRANCH = 'main';
-const DEFAULT_TRIAL_START = '2026-12-18T17:45:00+02:00';
-const DEFAULT_TRIAL_END = '2026-12-23T17:45:00+02:00';
+const DEFAULT_TRIAL_START = '2026-12-17T17:45:00+02:00';
+const DEFAULT_TRIAL_END = '2026-12-22T18:30:00+02:00';
 
 export interface TrialStatus {
   subscriptionActive: boolean;

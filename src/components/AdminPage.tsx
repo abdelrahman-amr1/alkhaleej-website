@@ -42,8 +42,8 @@ const DEV_PHONE_DISPLAY = '01128007078';
 const DEV_WHATSAPP_URL = `https://api.whatsapp.com/send?phone=201128007078&text=${encodeURIComponent(
   'السلام عليكم م. عبدالرحمن عمرو، أرغب في تأكيد وتفعيل اشتراك لوحة إدارة موقع شركة الخليج.'
 )}`;
-const DEFAULT_TRIAL_START = Date.parse('2026-12-18T17:45:00+02:00');
-const DEFAULT_TRIAL_END = Date.parse('2026-12-23T17:45:00+02:00');
+const DEFAULT_TRIAL_START = Date.parse('2026-12-17T17:45:00+02:00');
+const DEFAULT_TRIAL_END = Date.parse('2026-12-22T18:30:00+02:00');
 
 function formatCountdown(ms: number) {
   const safe = Math.max(0, ms);
