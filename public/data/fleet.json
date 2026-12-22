@@ -1,5 +1,31 @@
 [
   {
+    "id": "car-1797955688717",
+    "nameAr": "جيتور",
+    "nameEn": "Jetoor t2",
+    "brand": "جيتور t2",
+    "year": 2026,
+    "category": "suv",
+    "tier": "egp",
+    "priceValue": 5000,
+    "currency": "EGP",
+    "sortOrderScore": 5000,
+    "seats": 5,
+    "specsAr": [
+      "شاملة السائق داخل القاهرة"
+    ],
+    "specsEn": [
+      "Chauffeur Included in Cairo"
+    ],
+    "variants": [
+      {
+        "labelAr": "صورة 1",
+        "labelEn": "Photo 1",
+        "image": "/images/cars/9479bfc7-e8ef-43fa-9ff1-8af1b8922b70-1797955732850.jpeg"
+      }
+    ]
+  },
+  {
     "id": "car-1797954687118",
     "nameAr": "روكس",
     "nameEn": "Rox",
